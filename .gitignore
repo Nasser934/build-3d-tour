@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+*-preview/
+delivery-*/
+office-evidence/
+evidence/
+.DS_Store

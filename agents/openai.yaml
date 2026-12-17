@@ -1,0 +1,14 @@
+interface:
+  display_name: Build 3D Tour
+  short_description: Turn floor plans into measured, multilingual 3D tours
+  default_prompt: Use $build-3d-tour to turn the attached plans into a tested, interactive
+    walkthrough with flight, floor maps, day and night views, and a language selector.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

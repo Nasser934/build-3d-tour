@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Plan Tour</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#122723ef;--gold:#f3d79c;--edge:clamp(9px,2vw,28px);color:#fff;font:15px/1.45 system-ui,Tahoma,sans-serif}
+body{background:#13231f;margin:0;overflow:hidden;user-select:none}
+[hidden]{display:none!important}
+#stage,canvas{position:fixed;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+header,footer,#place,#pad,#height,#notice,#show{position:fixed}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:6px;left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));pointer-events:none}
+header{top:calc(12px + env(safe-area-inset-top))}
+footer{bottom:calc(13px + env(safe-area-inset-bottom));justify-content:center}
+nav,#place,#brand,dialog,#notice,#height,#show{background:var(--ink);backdrop-filter:blur(12px);box-shadow:0 3px 14px #0002;border:1px solid #fff3;border-radius:22px;padding:5px}
+nav,button,select,#pad,#height{pointer-events:auto;touch-action:none}
+nav,.row{display:flex;gap:3px;align-items:center}
+button,select{border:0;font:inherit;font-size:14px;padding:8px 12px;border-radius:18px;min-height:40px;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
+option{background:#18312d}
+button:hover,button:focus-visible,select:hover{background:#ffffff24}
+button:disabled{opacity:.48}button.primary,button[aria-pressed=true]{color:#17221e;background:var(--gold);font-weight:650}
+#brand{padding:10px 16px;font-weight:650;max-width:36vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#place{bottom:calc(78px + env(safe-area-inset-bottom));inset-inline-end:var(--edge);padding:9px 15px;max-width:54vw;pointer-events:none}
+#place strong{display:block;font-size:19px}small{color:var(--gold);font-size:13px}
+#pad{width:106px;height:106px;bottom:calc(83px + env(safe-area-inset-bottom));inset-inline-start:var(--edge);border-radius:50%;border:1px solid #fff8;background:#14221eaa;display:grid;place-items:center}
+#pad i{background:var(--gold);width:44px;height:44px;border-radius:50%;pointer-events:none}
+#height{top:28%;inset-inline-end:var(--edge);display:grid;text-align:center;font-size:12px}
+#notice{left:50%;top:17%;transform:translateX(-50%);padding:10px 18px;pointer-events:none}
+#show{bottom:18px;left:14px;padding:7px 15px}
+dialog{margin:auto;padding:18px;max-height:87dvh;width:min(880px,95vw);color:white;overflow:auto}
+dialog::backdrop{background:#07141177}.row{justify-content:space-between;gap:9px}h2{margin:0;font-size:20px}
+#floor{overflow-x:auto;display:flex;margin:10px 0}#directory{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+svg{display:block;background:#f7f3ea;border-radius:15px;width:100%;height:46dvh;direction:ltr}
+svg g{cursor:pointer}#list{max-height:46dvh;overflow:auto}#list button{width:100%;display:flex;justify-content:space-between;gap:5px;white-space:normal;text-align:start;border-radius:10px}#list bdi{font-size:12px}#list button+button{border-top:1px solid #ffffff18}
+#guide{width:min(480px,95vw)}#guide button{background:#ffffff1c;margin:4px}input{accent-color:var(--gold)}
+@media(max-width:780px){button,select{font-size:12px;padding:6px 8px;min-height:38px}header,footer{flex-wrap:wrap}#brand{font-size:13px;padding:7px 10px;max-width:70vw}header nav{flex-wrap:wrap}footer nav{justify-content:center;flex-wrap:wrap}#place{bottom:calc(113px + env(safe-area-inset-bottom));padding:8px 12px}#pad{bottom:calc(110px + env(safe-area-inset-bottom));width:89px;height:89px}#place strong{font-size:15px}#height{top:27%}#directory{display:block}svg{height:33dvh}#list{max-height:27dvh}dialog{padding:10px}small{font-size:11px}#brand{display:none}header{justify-content:center}header nav{justify-content:center}}
+@media(max-height:480px){#place{display:none}#pad{bottom:65px}#directory{display:grid}svg,#list{max-height:57dvh;height:57dvh}}
+</style></head><body>
+<div id="stage"><canvas id="pano"></canvas><canvas id="gpu" hidden></canvas><canvas id="soft" hidden></canvas></div>
+<div id="ui">
+<header><div id="brand"></div><nav><select id="lang" aria-label="Language"></select><button id="light"></button><button id="fly"></button><button id="top"></button><button id="orbit"></button><button id="home"></button><button id="help"></button></nav></header>
+<div id="place"><small id="level"></small><strong id="room"></strong><small id="size"></small></div>
+<div id="pad" hidden><i></i></div><div id="height" hidden><button id="up"></button><span id="alt"></span><button id="down"></button></div>
+<footer><nav><button class="primary" id="map"></button><button id="prev"></button><button id="play"></button><button id="next"></button><button id="walk"></button><button id="still"></button></nav></footer></div>
+<button id="show" hidden></button><div id="notice" role="status">…</div>
+<dialog id="drawer"><div class="row"><h2 id="mapTitle"></h2><button id="close"></button></div><div id="floor"></div><div id="directory"><div><svg id="plan" preserveAspectRatio="xMidYMid meet"></svg><button id="doors"></button></div><div id="list"></div></div></dialog>
+<dialog id="guide"><h2 id="how"></h2><p id="instructions"></p><label id="zoomLabel" for="zoom"></label> <input id="zoom" min="45" max="110" type="range"> <output id="deg"></output><p><button id="invert"></button><button id="quality"></button><button id="full"></button><button id="hide"></button></p><button id="done"></button></dialog>
+<script type="module" src="tour.mjs"></script></body></html>
