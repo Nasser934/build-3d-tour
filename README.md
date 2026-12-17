@@ -6,11 +6,11 @@
 
 **Walk through a floor plan before the first wall goes up.**
 
-[Download the skill](https://raw.githubusercontent.com/Nasser934/build-3d-tour/main/docs/build-3d-tour.zip)　·　[Get the interactive demo](https://raw.githubusercontent.com/Nasser934/build-3d-tour/main/examples/PlanTour-Demo.html)　·　[Installation](#install)　·　[Run locally](#local-build)
+[Download the skill](https://github.com/Nasser934/build-3d-tour/raw/refs/heads/main/docs/build-3d-tour.zip)　·　[Download tour ZIP](https://github.com/Nasser934/build-3d-tour/raw/refs/heads/main/docs/Courtyard-House.zip)　·　[Installation](#install)　·　[Run locally](#local-build)
 
 <img src="docs/cover.jpg" width="100%" alt="A mint wireframe becomes a warmly lit courtyard villa with an exposed staircase and olive tree">
 
-<sub>Concept artwork created with ChatGPT Images. The gallery below shows actual engine renders.</sub>
+<sub>Concept artwork created with ChatGPT Images. The walkthrough and stills below use the actual demo model.</sub>
 
 </div>
 
@@ -18,9 +18,11 @@ Build 3D Tour pairs an **AI skill** that reads architectural drawings with a **l
 
 ## Take the tour
 
-**[Download Courtyard House ↗](https://raw.githubusercontent.com/Nasser934/build-3d-tour/main/examples/PlanTour-Demo.html)** · Two levels · Five viewpoints · Day and evening · 10.4 MB
+<a href="https://github.com/Nasser934/build-3d-tour/raw/refs/heads/main/docs/Courtyard-House.zip"><img src="docs/preview.webp" width="100%" alt="Walk through the entrance, cross the lounge, climb the stairs and reach the terrace"></a>
 
-Save the HTML file and open it in a modern browser. If you see source code, use **Save As** and keep the `.html` extension. The demo starts in Arabic. Choose **English** from the top menu. No account or local build needed.
+[Download offline ZIP](https://github.com/Nasser934/build-3d-tour/raw/refs/heads/main/docs/Courtyard-House.zip)　·　[MP4 video](https://github.com/Nasser934/build-3d-tour/raw/refs/heads/main/docs/walk.mp4)
+
+**Two levels, five viewpoints, day and evening.** To explore offline, download the 6.6 MB ZIP, extract it and open `tour.html` in a modern browser with JavaScript enabled. If your file manager shows a blank preview, open the file in a browser. The download starts in Arabic. Select English in the top menu.
 
 | Daylight | Stair hall | Evening light |
 |:---:|:---:|:---:|
@@ -39,7 +41,7 @@ Try the **Lounge** on the map. Press **N** to compare the lighting at the same v
 
 ## Install
 
-**[Skill ZIP · 66 KiB](https://raw.githubusercontent.com/Nasser934/build-3d-tour/main/docs/build-3d-tour.zip)** contains the skill folder, engine, tests and dependencies list. Review [the instructions](SKILL.md) and [scripts](scripts) before installing. The demo and large examples stay separate.
+**[Skill ZIP · 66 KiB](https://github.com/Nasser934/build-3d-tour/raw/refs/heads/main/docs/build-3d-tour.zip)** contains the skill folder, engine, tests and dependencies list. Review [the instructions](SKILL.md) and [scripts](scripts) before installing. The demo and large examples stay separate.
 
 ### Claude and ChatGPT
 
