@@ -1,5 +1,9 @@
-numpy
-scipy
-Pillow
-PyMuPDF
-ezdxf
+# Exact pins for reproducible installs (Python 3.10+).
+# Hashes are intentionally not listed: these packages ship platform-specific
+# wheels, so a single hash set would break installs on other platforms.
+# Update pins deliberately, then re-run a resolver/install check.
+numpy==2.0.2
+scipy==1.14.1
+Pillow==10.4.0
+PyMuPDF==1.24.10
+ezdxf==1.3.4

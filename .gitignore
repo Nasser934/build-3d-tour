@@ -1,9 +1,52 @@
+# --- Secrets: never commit credentials or local environment files ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+*token*.json
+*secret*.json
+.netrc
+
+# --- Private project inputs: drawings, plans and survey evidence ---
+# All PDFs are ignored by default; only the public office example is allowed.
+*.pdf
+!examples/office/office.pdf
+*.dwg
+*.dxf
+*.ifc
+*.skp
+*.blend
+plans/
+drawings/
+evidence/
+office-evidence/
+sources.json
+
+# --- Private project data generated from a user's own building ---
+# Only the public office example project is allowed.
+**/project.json
+!examples/office/project.json
+
+# --- Generated home tours and build output (may depict a private home) ---
+tour.html
+scene.glb
+*.glb
+delivery-*/
+*-preview/
+*-tour/
+output/
+outputs/
+build-output/
+
+# --- Tooling / OS ---
 __pycache__/
 *.pyc
 .venv/
 node_modules/
-*-preview/
-delivery-*/
-office-evidence/
-evidence/
 .DS_Store
