@@ -1,176 +1,128 @@
 <div align="center">
 
-<img src="logo.svg" width="180" alt="Build 3D Tour logo"/>
+**English**　·　[العربية](README.ar.md)
 
-# 🏠 Build 3D Tour
+# Build 3D Tour
 
-### حوّل المخططات المعمارية إلى جولة ثلاثية الأبعاد قابلة للمشي — بمقاسات حقيقية، بالعربي والإنجليزي
-### Turn architectural plans into a measured, walkable 3D tour — in Arabic & English
+**Walk through a floor plan before the first wall goes up.**
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](#-المتطلبات--requirements)
-[![Node](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)](#-المتطلبات--requirements)
-[![Arabic RTL](https://img.shields.io/badge/Arabic-RTL%20ready-0ea5e9)](#-المزايا--features)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[Download the skill](https://raw.githubusercontent.com/Nasser934/build-3d-tour/main/docs/build-3d-tour.zip)　·　[Get the interactive demo](https://raw.githubusercontent.com/Nasser934/build-3d-tour/main/examples/PlanTour-Demo.html)　·　[Installation](#install)　·　[Run locally](#local-build)
 
-[العربية](#-العربية) · [English](#-english) · [أمثلة](#-أمثلة--examples) · [البنية](#-بنية-المشروع--project-structure)
+<img src="docs/cover.jpg" width="100%" alt="A mint wireframe becomes a warmly lit courtyard villa with an exposed staircase and olive tree">
+
+<sub>Concept artwork created with ChatGPT Images. The gallery below shows actual engine renders.</sub>
 
 </div>
 
----
+Build 3D Tour pairs an **AI skill** that reads architectural drawings with a **local renderer** that turns a reviewed metric model into a browser walkthrough. Follow the stairs, fly over the roof, inspect door clearances and switch between English and Arabic without leaving the room.
 
-## 🇸🇦 العربية
+## Take the tour
 
-**Build 3D Tour** مهارة (Skill) لوكلاء الذكاء الاصطناعي تبني وتصلح وتختبر جولة عقارية ثلاثية الأبعاد **مقاسة بالمتر** من المخططات المعمارية وملفات PDF وDXF والصور — فيلا، شقة، مكتب أو مبنى كامل. الناتج جولة تفاعلية تمشي فيها بنفسك: محطات داخل كل غرفة، طيران حر، خرائط أدوار، أبواب تُفتح، وفحص آلي للمسارات والأبواب والدرج قبل التسليم.
+**[Download Courtyard House ↗](https://raw.githubusercontent.com/Nasser934/build-3d-tour/main/examples/PlanTour-Demo.html)** · Two levels · Five viewpoints · Day and evening · 10.4 MB
 
-> جرّبتها على فيلا حقيقية (مخططات 3 أدوار): فحص المسارات نجح ذهاباً وإياباً عبر الدرجين، و21 فتحة باب عبرتها كلها بنجاح، بجودة Final وبانوراما 4096×2048.
+Save the HTML file and open it in a modern browser. If you see source code, use **Save As** and keep the `.html` extension. The demo starts in Arabic. Choose **English** from the top menu. No account or local build needed.
 
-### ✨ المزايا
+| Daylight | Stair hall | Evening light |
+|:---:|:---:|:---:|
+| [![Sunlit lounge](docs/day.jpg)](docs/day.jpg) | [![Stairs and handrail](docs/stairs.jpg)](docs/stairs.jpg) | [![Same lounge after sunset](docs/night.jpg)](docs/night.jpg) |
 
-| | |
-|---|---|
-| 📐 **مقاسات حقيقية** | كل شيء بالمتر من المخطط، مع تسجيل مصدر كل بُعد ودرجة عدم اليقين — لا تخمين صامت |
-| 🚶 **مشي من منظور الشخص الأول** | WASD / عصا لمس، اصطدام بالجدران، محطات مؤلفة داخل كل مساحة مهمة |
-| 🛩️ **طيران حر** | منظور جوي (Drone) فوق المبنى والأرض |
-| 🌙 **نهار ومساء** | بانوراما متتبعة الأشعة (Ray-traced) بإضاءتين |
-| 🗺️ **خرائط أدوار** | علامات محطات على مخطط كل دور |
-| 🚪 **أبواب حقيقية** | فتحات وعلّاقات وعتبات، وفحص آلي لعبور كل باب |
-| ✅ **تحقق قبل التسليم** | فحص مسارات (ذهاب وإياب عبر الدرج)، أبواب، ودخان — لا نجاح مزعوم |
-| 🌐 **عربي RTL + إنجليزي** | واجهة وتقارير باللغتين، قابلة للتبديل أثناء التشغيل |
-| 📦 **مخرجات متعددة** | HTML يعمل دون اتصال، ملفات استضافة، نموذج GLB، وملخص QA |
-| 🤖 **مهارة وكيل** | `SKILL.md` جاهز للاستيراد في أي مساعد يدعم المهارات، ونسخة محمولة لبقية المساعدين |
+Try the **Lounge** on the map. Press **N** to compare the lighting at the same viewpoint. Switch to **Walk**, move through the hall, then press **T** to look straight down and keep moving.
 
-### 🚀 التثبيت
+![Animated diagrams showing a route through a plan, a hinged door sweep and separated storeys](docs/flow.svg)
 
-**الطريقة 1 — معاينة فورية:** افتح `examples/PlanTour-Demo.html` في المتصفح (بيت بفناء، دورين، 5 محطات، عربي/إنجليزي).
+| Action | Keyboard | Touch or mouse |
+|---|---|---|
+| Look and move | WASD · Shift to speed up | Drag to look · use the stick to move |
+| Fly above the building | T · E to rise · Q to descend | Top · Rise · Lower |
+| Inspect the plan | M | Map → Door swings |
+| Restore the view | R · H toggles controls | Center |
 
-**الطريقة 2 — كمهارة وكيل:** استورد مجلد `build-3d-tour` الذي يحتوي `SKILL.md` عبر آلية الاستيراد في مساعدك. عند ضيق حد الرفع، أبقِ `SKILL.md` و`agents` و`scripts` و`references` و`assets` معاً؛ مجلدا `portable` و`examples` اختياريان.
+## Install
 
-**الطريقة 3 — أي مساعد برمجة:** أرفق `portable/PlanTour.md` و`portable/PlanTour.py` مع مخططاتك، واطلب الجولة.
+**[Skill ZIP · 66 KiB](https://raw.githubusercontent.com/Nasser934/build-3d-tour/main/docs/build-3d-tour.zip)** contains the skill folder, engine, tests and dependencies list. Review [the instructions](SKILL.md) and [scripts](scripts) before installing. The demo and large examples stay separate.
 
-**الطريقة 4 — تشغيل محلي مباشر:**
+### Claude and ChatGPT
+
+- **[Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)** — Enable code execution and file creation. Open **Plugins → Add → Upload plugin** and select the ZIP. If you see **Customize**, use **Skills → + → Create skill → Upload a skill**. Enable the skill.
+- **[ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)** — Where Skills is available, choose **Plugins → Skills → Add → Upload from your computer**. Review the scan result, then type `@` to select the skill.
+
+### Claude Code, Codex, Gemini CLI and GitHub Copilot
+
+Extract the ZIP **once** into the parent directory below. The resulting path must end in `build-3d-tour/SKILL.md`. Choose one location. The last three tools can share the same personal directory.
+
+| Tool and official guide | Personal directory | Project directory | Use it |
+|---|---|---|---|
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `.claude/skills/` | `/build-3d-tour` |
+| [Codex CLI & IDE](https://developers.openai.com/codex/skills/) | `~/.agents/skills/` | `.agents/skills/` | `/skills` or `$build-3d-tour` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `~/.agents/skills/` | `.gemini/skills/` | Check `/skills list`, then describe the task |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `~/.agents/skills/` | `.github/skills/` | Ask a skills-enabled agent to use Build 3D Tour |
+
+On macOS or Linux, run **one** of these commands from the download folder.
 
 ```sh
+# Claude Code
+unzip -n build-3d-tour.zip -d "$HOME/.claude/skills"
+
+# Codex, Gemini CLI or Copilot
+unzip -n build-3d-tour.zip -d "$HOME/.agents/skills"
+```
+
+Start a fresh session if the skill is missing. Installation gives the agent instructions and source code. Rendering also needs [the runtime](#local-build). Hosted assistants may restrict native tools. If your assistant can only prepare the model, download its `project.json` and build locally.
+
+**Other assistants** — Attach [PlanTour.md](portable/PlanTour.md) and [PlanTour.py](portable/PlanTour.py) with your drawings. The assistant needs file access and code execution to render.
+
+## Your first project
+
+Attach plans, sections and any photos that clarify openings. Include a known length if the drawing has no usable scale.
+
+> Use Build 3D Tour on the attached plans. Start in English with Arabic available. Compare the room dimensions with the drawings, check every door swing and walk the stairs in both directions. Mark assumptions. Deliver a local preview and editable model.
+
+```text
+Tour: en | Report: ar | Quality: draft | Publish: none
+```
+
+The survey collects PDF pages and words, DXF entities and photo metadata. **The agent interprets this evidence** and writes [the model](references/model.md). Compare the [office drawing](examples/office/office.pdf) with [its JSON](examples/office/project.json). The drawn gap scales to 1.10 m, but its annotation specifies 1.00 m. The model uses the written width and records how the location was estimated.
+
+## Local build
+
+Use **Python 3.10+**, **Node.js 20+** and Git. The following commands use a POSIX shell and the full repository, which includes both examples.
+
+```sh
+git clone https://github.com/Nasser934/build-3d-tour.git
+cd build-3d-tour
+python3 -m venv .venv
+. .venv/bin/activate
 python -m pip install -r requirements.txt
 python scripts/test.py
 python scripts/survey.py office-evidence examples/office/office.pdf
 python scripts/build.py examples/office/project.json office-preview --quality basic --offline
-# افتح office-preview/tour.html
 ```
 
-### 💬 الاستخدام
+Open `office-preview/tour.html`. Use a fresh output directory each time. On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell.
 
-اطلب من مساعدك بسطر واحد:
+| Profile | Result | Native ray tracer |
+|---|---|---|
+| `check` | Geometry, dimension, door and route checks | No |
+| `basic` | Walk, fly, maps, approximate lighting and GLB | No |
+| `draft` | Adds 1024 × 512 panoramas for review | Yes |
+| `final` | 4096 × 2048 panoramas for each lighting state | Yes |
 
-> ابنِ جولة تفاعلية كاملة من كل المخططات المرفقة. ابدأ بالعربية، خلِّ الإنجليزية قابلة للاختيار، اكتب التقرير بالعربية وبجودة Final. تحقق من الأبعاد والفتحات والدرج والطيران ومسارات المشي، وسجّل الافتراضات وسلّم محلياً.
-
-أو بالصيغة المختصرة:
-
-```text
-Tour: ar | Report: ar | Quality: final | Publish: none
-```
-
-مستويات الجودة: `check` (فحص) ← `draft` (مسودة) ← `basic` (بدون بانوراما متتبعة) ← `final` (بانوراما 4096×2048). لا تنتقل لمستوى أعلى قبل حل فشل المستوى الحالي.
-
-### 🧰 المتطلبات
-
-- Python 3.10+ وNode.js 20+
-- حزم Python: `numpy`، `scipy`، `Pillow`، `PyMuPDF` (مسح PDF)، `ezdxf` (DXF) — في `requirements.txt`
-- للبانوراما المتتبعة (Final): Linux مع `g++` وOpenMP ومكتبة Embree 4 (`libembree4.so.4`)
-
-### ⚠️ الحدود بصدق
-
-الهندسة المدمجة تدعم جدراناً محورية ورقع أرضيات مستطيلة ودرجاً مستقيماً؛ المنحنيات والأسطح المائلة والدرج متعدد القلبات تحتاج توسعة في الهندسة وحلّال الاصطدام والخريطة والفحوص. الأبعاد من مخططات غير واضحة تحتاج مقياساً موثوقاً أو وسم «تقريبي» صريحاً. **المخرجات تصورات، ليست مسوحات معتمدة.**
-
----
-
-## 🇬🇧 English
-
-**Build 3D Tour** is an AI-agent skill that builds, repairs and tests a **metre-measured** 3D property walkthrough from architectural drawings, PDFs, DXF files and photos — a villa, apartment, office or whole building. The result is a tour you walk yourself: authored stations in every room, free flight, floor maps, opening doors, and automated path/door/stair verification before delivery.
-
-> Field-tested on a real villa (3-floor plans): round-trip path checks passed across both stairs, all 21 door openings traversed successfully, at Final quality with 4096×2048 panoramas.
-
-### ✨ Features
-
-| | |
-|---|---|
-| 📐 **Real measurements** | Everything in metres from the drawings, each dimension sourced with uncertainty — no silent guessing |
-| 🚶 **First-person walking** | WASD / touch stick, wall collision, authored viewpoints in every important space |
-| 🛩️ **Free flight** | Drone view over the building and plot |
-| 🌙 **Day & evening** | Ray-traced panoramas in two lighting moods |
-| 🗺️ **Floor maps** | Station markers on every floor plan |
-| 🚪 **Real doors** | Openings, lintels, sills — and an automated check that traverses every door |
-| ✅ **Verified delivery** | Path round-trips (including stairs), door and smoke checks — never a claimed pass |
-| 🌐 **Arabic RTL + English** | Bilingual viewer and reports, switchable at runtime |
-| 📦 **Multiple outputs** | Offline HTML, hosted files, GLB model, evidence-based QA summary |
-| 🤖 **Agent skill** | Ready-to-import `SKILL.md`, plus a portable edition for other assistants |
-
-### 🚀 Install
-
-**Option 1 — Instant preview:** open `examples/PlanTour-Demo.html` in a browser (courtyard house, two levels, five stations, Arabic/English).
-
-**Option 2 — As an agent skill:** import the `build-3d-tour` folder containing `SKILL.md` through your host's supported workflow. Under strict upload limits keep `SKILL.md`, `agents`, `scripts`, `references` and `assets` together; `portable` and `examples` are optional.
-
-**Option 3 — Any coding assistant:** attach `portable/PlanTour.md`, `portable/PlanTour.py` and your drawings together, then ask for the tour.
-
-**Option 4 — Run locally:**
+For traced builds use Linux with **g++**, **OpenMP** and **Embree 4** providing `libembree4.so.4`. These are system dependencies. The downloadable tour uses the draft profile. To reproduce the house at full resolution, run the following from the repository root.
 
 ```sh
-python -m pip install -r requirements.txt
-python scripts/test.py
-python scripts/survey.py office-evidence examples/office/office.pdf
-python scripts/build.py examples/office/project.json office-preview --quality basic --offline
-# open office-preview/tour.html
+python scripts/build.py assets/example.json house-final --quality final --language en --offline
 ```
 
-### 💬 Usage
+**Delivery** · Open `tour.html` offline, share `scene.glb` for mesh exchange or serve only `dist/` on a static host. Keep the editable JSON, source drawings and measurement report private. The viewer uses WebGL 2 with a lighter Canvas fallback.
 
-One line to your assistant:
+## What the checks mean
 
-> Build a complete interactive tour from all attached plans. Start in Arabic, keep English selectable, write the report in Arabic and use final quality. Check the dimensions, openings, stairs, free flight and walking routes. Record assumptions and deliver locally.
+The door test samples hinged leaves at one-degree intervals against registered obstacles and checks passage from each side. The viewer shows fixed open leaves. The animation above illustrates the test. A route check verifies that stations are reachable in the model. Neither test certifies construction clearances.
 
-Or the compact form:
+The starter engine handles axis-aligned walls, rectangular floor patches and straight stairs. Curved walls, sloping surfaces and stairs with turns require extensions. Dimensions depend on source quality. Verify critical measurements on site.
 
-```text
-Tour: ar | Report: ar | Quality: final | Publish: none
-```
-
-Quality tiers: `check` → `draft` → `basic` (no traced panoramas) → `final` (4096×2048 panoramas). Resolve every failure before moving up a tier.
-
-### 🧰 Requirements
-
-- Python 3.10+ and Node.js 20+
-- Python packages: `numpy`, `scipy`, `Pillow`, `PyMuPDF` (PDF survey), `ezdxf` (DXF) — see `requirements.txt`
-- For traced panoramas (Final): Linux with `g++`, OpenMP and the Embree 4 runtime (`libembree4.so.4`)
-
-### ⚠️ Honest limits
-
-The bundled geometry supports axis-aligned walls, rectangular floor patches and straight stair runs. Curves, sloping surfaces and multi-flight stairs need extensions across geometry, collision, map and checks. Dimensions from unclear drawings need a reliable scale or an explicit approximation label. **Outputs are visualizations, not certified surveys.**
+[Drawing review](references/evidence.md) · [Model schema](references/model.md) · [Languages](references/languages.md) · [Toolchain](references/toolchain.md) · [Verification](references/verification.md)
 
 ---
 
-## 🗂️ بنية المشروع · Project structure
-
-```text
-build-3d-tour/
-├── SKILL.md              # تعليمات المهارة للوكيل · Agent skill instructions
-├── START-HERE.md         # ابدأ من هنا · Quick start
-├── logo.svg              # الشعار · Logo
-├── requirements.txt      # متطلبات Python · Python requirements
-├── agents/openai.yaml    # تعريف الوكيل · Agent definition
-├── scripts/              # survey · build · test
-├── references/           # evidence · model · toolchain · verification · languages
-├── assets/               # example.json · icon · kit (engine + studio)
-├── portable/             # PlanTour.md + PlanTour.py لأي مساعد · for any assistant
-└── examples/             # PlanTour-Demo.html · office (PDF + project.json)
-```
-
-## 📄 الرخصة · License
-
-MIT — انظر [LICENSE](LICENSE). الأمثلة اصطناعية؛ مخططاتك ومخرجاتك تبقى ملكك وخاصة حتى تأذن بالمشاركة.
-MIT — see [LICENSE](LICENSE). Examples are synthetic; your drawings and outputs stay yours and private until you authorize sharing.
-
-<div align="center">
-
-**صُنع ليُحوّل كل مخطط إلى مكان تمشي فيه 🏡 · Made to turn every plan into a place you can walk**
-
-</div>
+[MIT License](LICENSE)　·　[العربية](README.ar.md)　·　[Back to top](#build-3d-tour)
