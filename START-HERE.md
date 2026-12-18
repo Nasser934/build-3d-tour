@@ -14,10 +14,10 @@ Choose `Tour: auto | Report: en | Quality: draft | Publish: none` for a lighter 
 
 ## Local check
 
-In a clean Python 3.10+ environment with Node.js 20+ available, run these commands from this folder. Use new output names for each run.
+In a clean Python 3.11+ environment with Node.js 20+ available, run these commands from this folder. Use new output names for each run.
 
 ```sh
-python -m pip install -r requirements.txt
+python -m pip install --require-hashes -r requirements.txt
 python scripts/test.py
 python scripts/survey.py office-evidence examples/office/office.pdf
 python scripts/build.py examples/office/project.json office-preview --quality basic --offline

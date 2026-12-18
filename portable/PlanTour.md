@@ -27,7 +27,7 @@ Allow natural language. One language choice applies to the report and initial vi
 
 ## Run sequence
 
-The current directory must contain the portable tool. Use quoted paths for filenames. Create a new folder for each output. Python 3.10 or newer, NumPy, Pillow, SciPy and Node.js 20 or newer support basic builds. Add PyMuPDF for PDF and ezdxf for CAD intake. Traced profiles use Linux, g++, OpenMP and libembree4.so.4. Check local availability and permissions. The kit includes source code and installs no dependencies by itself.
+The current directory must contain the portable tool. Use quoted paths for filenames. Create a new folder for each output. Python 3.11 or newer, NumPy, Pillow, SciPy and Node.js 20 or newer support basic builds. Add PyMuPDF for PDF and ezdxf for CAD intake. Traced profiles use Linux, g++, OpenMP and libembree4.so.4. Check local availability and permissions. The kit includes source code and installs no dependencies by itself.
 
 1. **Inspect the material.** Run the following with the actual input paths. The last command tests the generator independently of the client files.
 
@@ -187,3 +187,7 @@ For a requested ChatGPT Sites edit, use the current installation's Sites instruc
 
 On other hosts use an authorized equivalent for static serving with correct JavaScript module, WebP, JPEG, JSON and binary MIME types. Confirm the host does not rewrite mesh URLs to HTML. Return the exact verified URL or explain what remains local.
 
+
+## Private builds
+
+Keep drawings and output outside version control. Use a clean environment and run `python -m pip install --require-hashes -r requirements.txt` from the skill root. With the portable tool, run init first and use the extracted requirements.txt. Review every published file separately. A scene can reveal the full floor plan even without source drawings.

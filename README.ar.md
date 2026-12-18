@@ -62,7 +62,7 @@
 </tbody>
 </table>
 <a name="install"></a><h2 dir="rtl" align="right">التثبيت</h2>
-<p dir="rtl" align="right"><strong><a href="https://github.com/Nasser934/build-3d-tour/raw/refs/heads/main/docs/build-3d-tour.zip">تحميل حزمة المهارة بحجم 66 كيلوبايت تقريبًا</a></strong> تشمل مجلد المهارة والمحرك والاختبارات وقائمة المتطلبات. راجع <a href="SKILL.md">التعليمات</a> و<a href="scripts">البرامج</a> قبل التثبيت. الجولة والأمثلة الكبيرة متاحة بشكل منفصل.</p>
+<p dir="rtl" align="right"><strong><a href="https://github.com/Nasser934/build-3d-tour/raw/refs/heads/main/docs/build-3d-tour.zip">تحميل حزمة المهارة</a></strong> تشمل مجلد المهارة والمحرك والاختبارات وقائمة المتطلبات. راجع <a href="SKILL.md">التعليمات</a> و<a href="scripts">البرامج</a> قبل التثبيت. الجولة والأمثلة الكبيرة متاحة بشكل منفصل.</p>
 <h3 dir="rtl" align="right">التثبيت في Claude وChatGPT</h3>
 <ul dir="rtl" align="right">
 <li dir="rtl" align="right"><strong><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude</a></strong> — فعّل تشغيل الكود وإنشاء الملفات. افتح <span dir="ltr">Plugins → Add → Upload plugin</span> وارفع ملف ZIP. إذا ظهرت لك قائمة Customize، اتبع <span dir="ltr">Customize → Skills → + → Create skill → Upload a skill</span>. فعّل المهارة بعد رفعها.</li>
@@ -125,13 +125,14 @@ unzip -n build-3d-tour.zip -d "$HOME/.agents/skills"</code></pre>
 <div dir="rtl" align="right">
 <p dir="rtl" align="right">تجمع أداة القراءة صفحات PDF ونصوصها وعناصر DXF وبيانات الصور. <strong>يفسّر المساعد هذه الأدلة</strong> ويكتب <a href="references/model.md">ملف النموذج</a>. قارن <a href="examples/office/office.pdf">مخطط المكتب</a> مع <a href="examples/office/project.json">النموذج</a>. يعادل عرض الفتحة في الرسم 1.10 م، بينما البعد المكتوب 1.00 م. اعتمد النموذج البعد المكتوب ووثّق كيف قُدّر موضع الفتحة.</p>
 <a name="local-build"></a><h2 dir="rtl" align="right">التشغيل المحلي</h2>
-<p dir="rtl" align="right">تحتاج إلى <strong>Python 3.10 أو أحدث</strong> و<strong>Node.js 20 أو أحدث</strong> وGit. الأوامر التالية لبيئة سطر أوامر متوافقة مع POSIX، وتستخدم المستودع الكامل مع المثالين.</p>
+<p dir="rtl" align="right">احفظ مخططاتك الخاصة خارج مجلد المستودع. <a href="SECURITY.md">سياسة الأمان</a> · <a href="requirements.txt">إصدارات المكتبات وبصماتها</a></p>
+<p dir="rtl" align="right">تحتاج إلى <strong>Python 3.11 أو أحدث</strong> و<strong>Node.js 20 أو أحدث</strong> وGit. الأوامر التالية لبيئة سطر أوامر متوافقة مع POSIX، وتستخدم المستودع الكامل مع المثالين.</p>
 </div>
 <pre class="sh" dir="ltr" align="left"><code dir="ltr">git clone https://github.com/Nasser934/build-3d-tour.git
 cd build-3d-tour
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install --require-hashes -r requirements.txt
 python scripts/test.py
 python scripts/survey.py office-evidence examples/office/office.pdf
 python scripts/build.py examples/office/project.json office-preview --quality basic --offline</code></pre>

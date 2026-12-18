@@ -41,7 +41,7 @@ Try the **Lounge** on the map. Press **N** to compare the lighting at the same v
 
 ## Install
 
-**[Skill ZIP · 66 KiB](https://github.com/Nasser934/build-3d-tour/raw/refs/heads/main/docs/build-3d-tour.zip)** contains the skill folder, engine, tests and dependencies list. Review [the instructions](SKILL.md) and [scripts](scripts) before installing. The demo and large examples stay separate.
+**[Skill ZIP](https://github.com/Nasser934/build-3d-tour/raw/refs/heads/main/docs/build-3d-tour.zip)** contains the skill folder, engine, tests and dependencies list. Review [the instructions](SKILL.md) and [scripts](scripts) before installing. The demo and large examples stay separate.
 
 ### Claude and ChatGPT
 
@@ -87,14 +87,16 @@ The survey collects PDF pages and words, DXF entities and photo metadata. **The 
 
 ## Local build
 
-Use **Python 3.10+**, **Node.js 20+** and Git. The following commands use a POSIX shell and the full repository, which includes both examples.
+Keep private inputs outside the checkout. [Security and dependency policy](SECURITY.md) · [Download the dependency lock](requirements.txt)
+
+Use **Python 3.11+**, **Node.js 20+** and Git. The following commands use a POSIX shell and the full repository, which includes both examples.
 
 ```sh
 git clone https://github.com/Nasser934/build-3d-tour.git
 cd build-3d-tour
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install --require-hashes -r requirements.txt
 python scripts/test.py
 python scripts/survey.py office-evidence examples/office/office.pdf
 python scripts/build.py examples/office/project.json office-preview --quality basic --offline
