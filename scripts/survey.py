@@ -7,6 +7,7 @@ def main():
  a.add_argument('files',nargs='+',type=Path)
  args=a.parse_args()
  args.out.mkdir(parents=True,exist_ok=False)
+ (args.out / ".gitignore").write_text("*\n", encoding="utf8")
  report=[]
  for index,path in enumerate(args.files):
   k=path.suffix.lower();prefix='%03d'%index

@@ -1,4 +1,4 @@
-"""Build a project in a fresh output directory. Python 3.10+, numpy, scipy, Pillow, Node.js 20+."""
+"""Build a project in a fresh output directory. Python 3.11+, numpy, scipy, Pillow, Node.js 20+."""
 import argparse,sys,subprocess,shutil,os,json,base64,re
 from pathlib import Path
 def main(root=Path(__file__).resolve().parents[1]):
@@ -14,6 +14,7 @@ def main(root=Path(__file__).resolve().parents[1]):
  out=a.output.resolve()
  if out.exists() and any(out.iterdir()):ap.error('Choose a fresh output folder')
  shutil.copytree(root/'assets/kit',out,dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.so','*.pyc'))
+ (out / ".gitignore").write_text("*\n", encoding="utf8")
  (out/'project.json').write_text(json.dumps(p,ensure_ascii=False,indent=2),'utf8')
  dist=out/'dist';studio=out/'studio'
  env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1','TOUR_LOD':'0','STEP':'.108' if a.quality=='final' else '.23','BASIC':str(int(a.quality=='basic'))}

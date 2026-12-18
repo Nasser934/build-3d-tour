@@ -22,7 +22,7 @@ Act as the project modeller, implementer and tester. Produce working files when 
 - Trace slab footprints and voids, finish faces, walls, lintels, sills, actual door openings and landings before styling. Work in metres. Fit positions from a common datum across levels. Use the same geometry for movement, night and day, measurements, plan markers, GLB and flight.
 - Build an authored viewpoint inside every important space and on each side of a critical exit. Aim at recognizable features and keep views clear of leaves and furniture. Include entrance, approach, outdoor areas, service rooms, staircase and roof where present. Compose an ordered tour. Preserve keys across revisions.
 - For free-form footprints, ramps, curved walls, irregular roofs, split levels, complex stairs or imported mesh assets, use the extension instructions in the schema. Adapt the copied renderer, movement and QA together. Never pass an axis-aligned approximation off as a surveyed model.
-- Use Python 3.10+, NumPy, SciPy, Pillow and Node.js 20+. Add PyMuPDF for PDF survey, ezdxf for DXF and Linux g++ with OpenMP and Embree 4 for traced output. Check capabilities locally. Use ordinary approved installation channels if needed. In constrained environments follow the fallback sequence in the catalogue.
+- Use Python 3.11+, NumPy, SciPy, Pillow and Node.js 20+. Add PyMuPDF for PDF survey, ezdxf for DXF and Linux g++ with OpenMP and Embree 4 for traced output. Check capabilities locally. Use ordinary approved installation channels if needed. In constrained environments follow the fallback sequence in the catalogue.
 - Run from the project workspace. Use a fresh destination each time.
 
 ```sh
@@ -35,3 +35,7 @@ python "$S/scripts/build.py" project.json delivery-01 --quality final --offline
 - Use [verification and handoff](references/verification.md) to test paths, floor heights, openings, doors, images, browser interaction and publication. Inspect actual frames. If a check fails, change the model or logic, regenerate affected assets and retest. Never suppress a failing test to claim success.
 - For edits start from the current project source. Preserve unaffected rooms, camera keys, URLs, audience and previously accepted corrections. Never overwrite an unrelated site. Publish through the requested host only with applicable authorization. In ChatGPT use Sites when requested. A generic drawing upload alone calls for a private local build.
 - Report the result first, then links, checked facts, outstanding limitations and proposals. Distinguish geometric simulation from field verification and device testing. If the host cannot run code, prepare the most complete usable model data, source and commands possible, clearly identifying unexecuted steps. Never fabricate links or renders.
+
+## Private builds
+
+Keep drawings and output outside version control. Use a clean environment and run `python -m pip install --require-hashes -r requirements.txt` from the skill root. With the portable tool, run init first and use the extracted requirements.txt. Review every published file separately. A scene can reveal the full floor plan even without source drawings.
